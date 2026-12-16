@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Playfair Display', 'Instrument Serif', Georgia, serif;
+  --color-brand-950: #0E0049;
+  --color-brand-900: #1E2077;
+  --color-brand-800: #29176F;
+  --color-cream-50: #F7F7F7;
+  --color-cream-100: #F0EDFF;
+  --color-amber-500: #FFA500;
+  --color-accent-500: #FFA500;
+  --color-accent-600: #D97706;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+  }
+  .font-editorial {
+    font-family: var(--font-serif);
+  }
+}
+
+@keyframes driftSlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(28px, -18px, 0) scale(1.06);
+  }
+}
+
+@keyframes driftReverse {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-24px, 20px, 0) scale(1.05);
+  }
+}
+
+@keyframes gridPan {
+  0% {
+    background-position: 0px 0px;
+  }
+  100% {
+    background-position: 48px 48px;
+  }
+}
+
+@keyframes sweepAcross {
+  0% {
+    transform: translateX(-100%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
+
+@keyframes pulseRing {
+  0%, 100% {
+    transform: scale(0.96);
+    opacity: 0.35;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 0.7;
+  }
+}
+
+.animate-drift-slow {
+  animation: driftSlow 14s ease-in-out infinite;
+}
+
+.animate-drift-reverse {
+  animation: driftReverse 16s ease-in-out infinite;
+}
+
+.animate-grid-pan {
+  animation: gridPan 18s linear infinite;
+}
+
+.animate-sweep {
+  animation: sweepAcross 9s ease-in-out infinite;
+}
+
+.animate-pulse-ring {
+  animation: pulseRing 8s ease-in-out infinite;
+}
